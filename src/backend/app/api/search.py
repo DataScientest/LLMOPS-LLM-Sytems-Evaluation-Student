@@ -37,6 +37,7 @@ async def check_guardrails(query: str) -> str | None:
     """Run the query through NeMo Guardrails.
     Returns the guardrail refusal message if blocked, None if the query is safe.
     Fail-closed: if the rail itself fails, the query is blocked with GUARDRAIL_UNAVAILABLE."""
+    global _rails
     try:
         rails = await get_rails()
         response = await rails.generate_async(
@@ -52,6 +53,8 @@ async def check_guardrails(query: str) -> str | None:
     except Exception:
         # Fail-closed: a query that could not be checked must never reach the LLM
         logger.exception("NeMo Guardrails check failed, blocking the query (fail-closed)")
+        # Rebuild NeMo on the next query: if its first start failed, the cached instance stays broken
+        _rails = None
         return GUARDRAIL_UNAVAILABLE
 
 # Routes
