@@ -22,7 +22,7 @@ restart:
 
 logs:
 	@echo "📄 Showing service logs..."
-	docker-compose logs -f backend
+	docker compose logs -f backend
 
 links:
 	@echo "   Meilisearch: http://localhost:7700"
