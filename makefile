@@ -23,7 +23,7 @@ restart:
 
 logs:
 	@echo "📄 Showing service logs..."
-	docker-compose logs -f backend
+	docker compose logs -f backend
 
 build-eval:
 	cd src/eval && uv lock && cd ../.. && docker compose build evaluator
