@@ -83,7 +83,7 @@ class NemoConfigTest(unittest.TestCase):
 
     def test_intent_is_detected_by_embeddings_only(self):
         # A reasoning model (gpt-oss-20b) does not complete the Colang "User intent:" prompt:
-        # the intent must come from the similarity with the rail.co examples, not from the LLM.
+        # the intent must come from the similarity with the rails.co examples, not from the LLM.
         user_messages = search._rails_config.rails.dialog.user_messages
         self.assertTrue(user_messages.embeddings_only)
         self.assertIsNotNone(user_messages.embeddings_only_similarity_threshold)
